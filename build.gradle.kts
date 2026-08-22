@@ -9,7 +9,7 @@ plugins {
 
 buildscript {
     repositories.mavenCentral()
-    dependencies.classpath("top.mrxiaom:LibrariesResolver-Gradle:1.7.32")
+    dependencies.classpath("top.mrxiaom:LibrariesResolver-Gradle:1.8.0")
 }
 val base = LibraryHelper(project)
 
@@ -17,7 +17,7 @@ println("Group:   $group")
 println("Version: $version")
 
 val targetJavaVersion = 8
-val pluginBaseModules = base.modules.run { listOf(library, actions, gui, paper, l10n) }
+val pluginBaseModules = base.modules.run { listOf(library, message, actions, gui, paper, l10n, misc) }
 val shadowGroup = "top.mrxiaom.sweet.sync.libs"
 val shadowLink = configurations.create("shadowLink")
 
@@ -41,7 +41,6 @@ dependencies {
     base.collectPluginHolders()
 
     implementation(base.depend.HikariCP) { isTransitive = false }
-    implementation("com.github.technicallycoded:FoliaLib:0.4.4") { isTransitive = false }
     for (artifact in pluginBaseModules) {
         implementation("$artifact")
     }
@@ -75,7 +74,6 @@ tasks {
         mapOf(
             "top.mrxiaom.pluginbase" to "base",
             "com.zaxxer.hikari" to "hikari",
-            "com.tcoded.folialib" to "folialib",
         ).forEach { (original, target) ->
             relocate(original, "$shadowGroup.$target")
         }
